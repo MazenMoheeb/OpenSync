@@ -1,0 +1,207 @@
+﻿<Window x:Class="OpenSync.Ui.UserInterface"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="OpenSync - Revit Tool"
+        Height="775"
+        Width="900"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#F4F6F8">
+
+    <Window.Resources>
+
+        <!-- ===== Modern TextBox ===== -->
+        <Style x:Key="ModernTextBox" TargetType="TextBox">
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="BorderBrush" Value="#D0D7DE"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+        <!-- ===== Modern ComboBox ===== -->
+        <Style x:Key="ModernComboBox" TargetType="ComboBox">
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Padding" Value="6"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#D0D7DE"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+        <!-- ===== Section Card ===== -->
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="18"/>
+            <Setter Property="Margin" Value="0,0,0,15"/>
+            <Setter Property="BorderBrush" Value="#E5E7EB"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <!-- ===== Label ===== -->
+        <Style x:Key="LabelText" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,10,0,5"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Foreground" Value="#374151"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <!-- ===== Header ===== -->
+        <Style x:Key="HeaderText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="24"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#111827"/>
+        </Style>
+
+        <!-- ===== Button ===== -->
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#2563EB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="18,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#E5E7EB"/>
+            <Setter Property="Foreground" Value="#111827"/>
+            <Setter Property="Padding" Value="18,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid Margin="24,0,24,0" Height="746" VerticalAlignment="Top">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+            <RowDefinition Height="Auto" MinHeight="0"/>
+        </Grid.RowDefinitions>
+
+        <!-- HEADER -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,0">
+            <TextBlock Text="OpenSync" Style="{StaticResource HeaderText}"/>
+            <TextBlock Text="Revit Opening Families Configuration (Instance Parameters Only)"
+                       Margin="0,5,0,0"
+                       Foreground="#6B7280"/>
+        </StackPanel>
+
+        <!-- CONTENT -->
+        <ScrollViewer Grid.Row="1">
+
+            <StackPanel>
+
+                <!-- ===== DOORS ===== -->
+                <Border Style="{StaticResource Card}">
+
+                    <StackPanel>
+
+                        <TextBlock Text="Door Openings"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Margin="0,0,0,0"/>
+
+                        <TextBlock Style="{StaticResource LabelText}"
+                                   Text="Door Family Name"/>
+
+                        <ComboBox x:Name="DoorFamilyComboBox"
+                                  Style="{StaticResource ModernComboBox}" SelectionChanged="DoorFamilyComboBox_SelectionChanged"/>
+
+                        <TextBlock Style="{StaticResource LabelText}"
+                                   Text="Width Parameter (INSTANCE ONLY)"/>
+
+                        <ComboBox x:Name="DoorWidthParamComboBox"
+                                  Style="{StaticResource ModernComboBox}" SelectionChanged="DoorWidthParamComboBox_SelectionChanged"/>
+
+                        <TextBlock Style="{StaticResource LabelText}"
+                                   Text="Height Parameter (INSTANCE ONLY)"/>
+
+                        <ComboBox x:Name="DoorHeightParamComboBox"
+                                  Style="{StaticResource ModernComboBox}" SelectionChanged="DoorHeightParamComboBox_SelectionChanged"/>
+
+                        <Border Background="#ECFDF5"
+                                Padding="10"
+                                CornerRadius="6"
+                                Margin="0,12,0,0">
+
+                            <TextBlock Text="✔ Ensure selected Family Has a Minimum Of One Instance."
+                                       Foreground="#065F46"/>
+
+                        </Border>
+
+                    </StackPanel>
+
+                </Border>
+
+                <!-- ===== WINDOWS ===== -->
+                <Border Style="{StaticResource Card}">
+
+                    <StackPanel>
+
+                        <TextBlock Text="Window Openings"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Margin="0,0,0,0"/>
+
+                        <TextBlock Style="{StaticResource LabelText}"
+                                   Text="Window Family Name"/>
+
+                        <ComboBox x:Name="WindowFamilyComboBox"
+                                  Style="{StaticResource ModernComboBox}" SelectionChanged="WindowFamilyComboBox_SelectionChanged"/>
+
+                        <TextBlock Style="{StaticResource LabelText}"
+                                   Text="Width Parameter (INSTANCE ONLY)"/>
+
+                        <ComboBox x:Name="WindowWidthParamComboBox"
+                                  Style="{StaticResource ModernComboBox}" SelectionChanged="WindowWidthParamComboBox_SelectionChanged"/>
+
+                        <TextBlock Style="{StaticResource LabelText}"
+                                   Text="Height Parameter (INSTANCE ONLY)"/>
+
+                        <ComboBox x:Name="WindowHeightParamComboBox"
+                                  Style="{StaticResource ModernComboBox}" SelectionChanged="WindowHeightParamComboBox_SelectionChanged"/>
+
+                        <Border Background="#ECFDF5"
+                                Padding="10"
+                                CornerRadius="6"
+                                Margin="0,12,0,0">
+
+                            <TextBlock Text="✔ Ensure selected Family Has a Minimum Of One Instance."
+                                       Foreground="#065F46"/>
+
+                        </Border>
+
+                    </StackPanel>
+
+                </Border>
+
+            </StackPanel>
+
+        </ScrollViewer>
+
+        <!-- FOOTER -->
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,15,0,0" Width="320">
+
+            <Button x:Name="Cancel_Btn" Content="Cancel"
+                    Style="{StaticResource SecondaryButton}"
+                    Width="120"
+                    Margin="0,0,20,20" Click="Cancel_Click"/>
+
+            <Button x:Name="Run_Btn" Content="Apply Settings &amp; Select Link"
+                    Style="{StaticResource PrimaryButton}"
+                    Width="189" Margin="0,0,20,20" Click="Run_Click"/>
+
+
+        </StackPanel>
+
+    </Grid>
+
+</Window>

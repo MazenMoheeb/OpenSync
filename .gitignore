@@ -1,0 +1,32 @@
+# Build folders
+
+bin/
+obj/
+
+# Visual Studio
+
+.vs/
+*.user
+*.suo
+
+# Rider
+
+.idea/
+
+# Logs
+
+*.log
+
+# Publish output
+
+publish/
+
+# ReSharper
+
+_ReSharper*/
+*.DotSettings.user
+
+# Windows
+
+Thumbs.db
+Desktop.ini
